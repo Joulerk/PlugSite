@@ -1033,8 +1033,11 @@ $langSwitchEn = switchLangPath('en', $segments);
         <?php
         $adminAuthed = (bool) ($_SESSION['admin_ok'] ?? false);
         $adminPassword = getenv('ADMIN_PASSWORD');
+        if (!is_string($adminPassword) || $adminPassword === '') {
+            $adminPassword = 'PASS';
+        }
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && (string) ($_POST['admin_action'] ?? '') === 'login') {
-            if (is_string($adminPassword) && $adminPassword !== '' && hash_equals($adminPassword, (string) ($_POST['password'] ?? ''))) {
+            if (hash_equals($adminPassword, (string) ($_POST['password'] ?? ''))) {
                 $_SESSION['admin_ok'] = true;
                 $adminAuthed = true;
             }
@@ -1047,7 +1050,7 @@ $langSwitchEn = switchLangPath('en', $segments);
                 <label>Password <input type="password" name="password" required></label>
                 <button class="btn" type="submit">Login</button>
             </form>
-            <p><?= h($lang === 'ru' ? 'Установите переменную окружения ADMIN_PASSWORD.' : 'Set ADMIN_PASSWORD environment variable.') ?></p>
+            <p><?= h($lang === 'ru' ? 'Пароль по умолчанию: PASS (можно переопределить через ADMIN_PASSWORD).' : 'Default password: PASS (can be overridden via ADMIN_PASSWORD).') ?></p>
         <?php else: ?>
             <p><?= h($lang === 'ru' ? 'Последние заявки:' : 'Latest submissions:') ?></p>
             <table class="pricing-table">

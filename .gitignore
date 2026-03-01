@@ -1,2 +1,7 @@
 plan.md
 implementation-log.md
+/.idea/modules.xml
+/.idea/php.xml
+/.idea/SiteVPN.iml
+/storage/sitevpn.sqlite
+/.idea/vcs.xml
