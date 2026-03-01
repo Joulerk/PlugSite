@@ -5,3 +5,4 @@ implementation-log.md
 /.idea/SiteVPN.iml
 /storage/sitevpn.sqlite
 /.idea/vcs.xml
+/scripts/
